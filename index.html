@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>XOR + Base64 Encryption/Decryption</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        input, textarea { width: 100%; margin: 10px 0; padding: 5px; }
+        button { padding: 10px 20px; margin: 5px 0; }
+    </style>
+</head>
+<body>
+    <h1>XOR + Base64 Encryption/Decryption</h1>
+
+    <label>Text:</label>
+    <textarea id="text" rows="4"></textarea>
+
+    <label>Key:</label>
+    <input type="text" id="key">
+
+    <button onclick="encryptText()">Encrypt</button>
+    <button onclick="decryptText()">Decrypt</button>
+
+    <label>Result:</label>
+    <textarea id="result" rows="4" readonly></textarea>
+
+    <script>
+       
+        function xorString(input, key) {
+            let output = '';
+            for (let i = 0; i < input.length; i++) {
+                
+                output += String.fromCharCode(input.charCodeAt(i) ^ key.charCodeAt(i % key.length));
+            }
+            return output;
+        }
+
+       
+        function encryptText() {
+            const text = document.getElementById('text').value;
+            const key = document.getElementById('key').value;
+            if (!key) { alert("Please enter a key."); return; }
+
+            const xored = xorString(text, key);
+            const base64 = btoa(xored); 
+            document.getElementById('result').value = base64;
+        }
+
+      
+        function decryptText() {
+            const base64 = document.getElementById('text').value;
+            const key = document.getElementById('key').value;
+            if (!key) { alert("Please enter a key!"); return; }
+
+            try {
+                const xored = atob(base64); 
+                const original = xorString(xored, key);
+                document.getElementById('result').value = original;
+            } catch(e) {
+                alert("Invalid input for decryption.");
+            }
+        }
+    </script>
+</body>
+</html>
